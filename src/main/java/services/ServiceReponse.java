@@ -16,7 +16,6 @@ public class ServiceReponse implements IService<Reponse> {
         cnx = MyDatabase.getInstance().getConnection();
     }
 
-
     @Override
     public void add(Reponse reponse) throws SQLException {
         String req = "INSERT INTO reponse (id_quiz, question, choix, valeur, date_reponse) VALUES (?, ?, ?, ?, ?)";
@@ -83,7 +82,7 @@ public class ServiceReponse implements IService<Reponse> {
         return reponses;
     }
 
-    // Reponses d'un utilisateur avec jointure sur quiz
+    // Récupérer toutes les réponses d'un utilisateur
     public List<Reponse> getReponsesParUtilisateur(int idUser) throws SQLException {
         List<Reponse> reponses = new ArrayList<>();
         String req = "SELECT r.*, q.type_quiz, q.score_totale " +
@@ -108,4 +107,54 @@ public class ServiceReponse implements IService<Reponse> {
 
         return reponses;
     }
+
+    //récupérer toutes les réponses d'un quiz
+    public List<Reponse> getReponsesParQuiz(int idQuiz) throws SQLException {
+        List<Reponse> reponses = new ArrayList<>();
+        String req = "SELECT * FROM reponse WHERE id_quiz = ?";
+        PreparedStatement pst = cnx.prepareStatement(req);
+        pst.setInt(1, idQuiz);
+        ResultSet rs = pst.executeQuery();
+        while (rs.next()) {
+            Reponse r = new Reponse();
+            r.setIdReponse(rs.getInt("id_reponse"));
+            r.setIdQuiz(rs.getInt("id_quiz"));
+            r.setQuestion(rs.getString("question"));
+            r.setChoix(rs.getString("choix"));
+            r.setValeur(rs.getInt("valeur"));
+            r.setDateReponse(rs.getTimestamp("date_reponse").toLocalDateTime());
+            reponses.add(r);
+        }
+        return reponses;
+    }
+
+
+    public List<Reponse> getReponsesParUtilisateurEtQuiz(int idUser, int idQuiz) throws SQLException {
+        List<Reponse> reponses = new ArrayList<>();
+        String req = "SELECT r.* " +
+                "FROM reponse r " +
+                "JOIN quiz q ON r.id_quiz = q.id_quiz " +
+                "WHERE q.id_users = ? AND r.id_quiz = ?";
+
+        PreparedStatement pst = cnx.prepareStatement(req);
+        pst.setInt(1, idUser);
+        pst.setInt(2, idQuiz);
+
+        ResultSet rs = pst.executeQuery();
+
+        while (rs.next()) {
+            Reponse r = new Reponse();
+            r.setIdReponse(rs.getInt("id_reponse"));
+            r.setIdQuiz(rs.getInt("id_quiz"));
+            r.setQuestion(rs.getString("question"));
+            r.setChoix(rs.getString("choix"));
+            r.setValeur(rs.getInt("valeur"));
+            r.setDateReponse(rs.getTimestamp("date_reponse").toLocalDateTime());
+            reponses.add(r);
+        }
+
+        return reponses;
+    }
+
+
 }

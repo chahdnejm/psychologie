@@ -11,15 +11,15 @@ public class Reponse {
     private int valeur;
     private LocalDateTime dateReponse;
 
-    // Champs optionnels (JOIN avec quiz)
+
     private String typeQuiz;
     private int scoreTotale;
 
-    // ✅ Constructeur vide (OBLIGATOIRE pour JDBC)
+
     public Reponse() {
     }
 
-    // ✅ Constructeur sans id (pour ADD)
+
     public Reponse(int idQuiz, String question, String choix, int valeur, LocalDateTime dateReponse) {
         this.idQuiz = idQuiz;
         this.question = question;
@@ -28,7 +28,7 @@ public class Reponse {
         this.dateReponse = dateReponse;
     }
 
-    // ✅ Constructeur complet
+
     public Reponse(int idReponse, int idQuiz, String question, String choix,
                    int valeur, LocalDateTime dateReponse) {
         this.idReponse = idReponse;
@@ -89,7 +89,7 @@ public class Reponse {
         this.dateReponse = dateReponse;
     }
 
-    // ===== Champs issus de la jointure =====
+
 
     public String getTypeQuiz() {
         return typeQuiz;

@@ -23,9 +23,7 @@ public class Quiz  {
         this.datePassage = LocalDateTime.now(); // date actuelle lors de l'ajout
     }
 
-    // =========================
-    // Constructeur pour UPDATE
-    // =========================
+
     public Quiz(int idQuiz, int idUsers, String typeQuiz, LocalDateTime datePassage,
                 int scoreTotale, String niveau, String etat) {
         this.idQuiz = idQuiz;
@@ -37,7 +35,7 @@ public class Quiz  {
         this.etat = etat;
     }
 
-    // Getters
+
     public int getIdQuiz() {
         return idQuiz;
     }
@@ -66,7 +64,7 @@ public class Quiz  {
         return etat;
     }
 
-    // Setters
+
     public void setIdQuiz(int idQuiz) {
         this.idQuiz = idQuiz;
     }
@@ -107,5 +105,5 @@ public class Quiz  {
                 ", etat='" + etat + '\'' +
                 '}';
     }
-// getters & setters
+
 }
